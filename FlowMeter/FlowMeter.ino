@@ -20,8 +20,11 @@
 // const char* ssid     = "CXNK94K6F";
 // const char* password = "PCx8120059";
 
- const char* ssid     = "Abyss";
- const char* password = "Tigress1";
+// const char* ssid     = "Epiphany";
+// const char* password = "Jeanneau452";
+
+const char* ssid     = "Abyss";
+const char* password = "Tigress1";
 
 /************** Sensor **************/
 const int   SENSOR_PIN = 14;
@@ -124,6 +127,7 @@ void handleRoot() {
           });
         }
         function resetUsage(){ if(confirm("Reset monthly usage now?")) fetch('/reset').then(fetchData); }
+        function resetCumulative(){ if(confirm("Reset Cumulative now?")) fetch('/resetCumulative').then(fetchData); }
         function relayOn(){ fetch('/on'); }
         function relayOff(){ fetch('/off'); }
         setInterval(fetchData, 1000); window.onload = fetchData;
@@ -134,8 +138,9 @@ void handleRoot() {
         <div class="header">
           <h1><span class="material-icons">opacity</span>Water Flow Monitor <span class="live"></span></h1>
           <div class="actions">
-            <button class="btn-red" onclick="relayOn()">Relay ON</button>
-            <button class="btn-red" onclick="relayOff()">Relay OFF</button>
+            <!-- <button class="btn-red" onclick="relayOn()">Relay ON</button> -->
+            <!-- <button class="btn-red" onclick="relayOff()">Relay OFF</button> -->
+            <button class="btn-red" onclick="resetCumulative()">Reset Cumulative</button>
             <button class="btn-warn" onclick="resetUsage()">Reset Monthly</button>
           </div>
         </div>
@@ -194,6 +199,12 @@ void handleReset() {
   server.send(200, "text/plain", "Monthly usage reset.");
 }
 
+void handleResetCumulative() {
+  waterData.totalLiters = 0;
+  saveWaterData();
+  server.send(200, "text/plain", "Cumulative Usage reset.");
+}
+
 void handleRelayOn()  { digitalWrite(RELAY_PIN, LOW);  server.send(200, "text/plain", "Relay ON");  }
 void handleRelayOff() { digitalWrite(RELAY_PIN, HIGH); server.send(200, "text/plain", "Relay OFF"); }
 
@@ -234,6 +245,7 @@ void setup() {
   server.on("/", handleRoot);
   server.on("/data", handleData);
   server.on("/reset", handleReset);
+  server.on("/resetCumulative", handleResetCumulative);
   server.on("/on", handleRelayOn);
   server.on("/off", handleRelayOff);
   server.begin();
