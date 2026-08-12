@@ -1,9 +1,7 @@
 # 💧 ESP32 Water Flow Monitor
 
-A compact IoT solution that turns an ESP32, a YF‑S201 hall‑effect flow sensor and an I²C LCD into a **real‑time water‑usage dashboard**.  
-It exposes a modern mobile‑friendly web interface, logs cumulative monthly usage to on‑chip NVS (Preferences) and lets you **remotely switch a relay‑driven solenoid valve**.
-
-![demo-gif-placeholder](docs/demo.gif)
+A compact IoT solution that runs on an ESP32 and uses a YF‑S201 hall‑effect flow sensor to measure water flow and track useage.
+It provides a modern mobile‑friendly web interface, and stores cumulative usage to on‑chip NVS (Preferences).
 
 ---
 
@@ -14,7 +12,7 @@ It exposes a modern mobile‑friendly web interface, logs cumulative monthly usa
 | **Responsive UI** | Pure HTML/CSS/JS—no frameworks—works great on phones 📱 |
 | **Relay control** | On/Off buttons for a pump/valve (active‑low GPIO 5) |
 | **Monthly reset** | One‑click reset; value is also saved persistently every second |
-| **LCD feedback** | 16×2 I²C display shows flow & pressure when no browser is open |
+| **Cumulative** |  One‑click reset; value is also saved persistently every second |
 | **Self‑contained** | Runs a lightweight HTTP server on port 80—no cloud needed |
 
 ---
@@ -25,10 +23,6 @@ It exposes a modern mobile‑friendly web interface, logs cumulative monthly usa
 |----|------|-------|
 | 1 | **ESP32 DevKit** | Any Wi‑Fi capable ESP32 board |
 | 1 | **YF‑S201** or similar flow sensor | Pulse output on GPIO 4 |
-| 1 | **5 V relay module** | Active‑low control on GPIO 5 (or change in code) |
-| 1 | **16 × 2 I²C LCD** (0x27) | SDA→21, SCL→22 (default pins) |
-| 1 | 5 V Dynamo Generator | kinetic energy of flowing water |
-| — | Assorted jump wires, ½″ → sensor adapters, enclosure, etc. |
 
 > **Pipe diameter** in code (`pipeDiameter = 0.0127 m`) assumes a ½″ line.  
 > Change it if your setup differs to keep velocity/pressure correct.
@@ -46,36 +40,12 @@ It exposes a modern mobile‑friendly web interface, logs cumulative monthly usa
 
 ---
 
-### 📺 ESP32 ↔️ I²C LCD Display
-| ESP32 Pin | LCD Pin | Description         |
-|-----------|---------|---------------------|
-| 5V        | Vcc     | Power supply        |
-| GND       | GND     | Ground              |
-| GPIO21    | SDA     | I²C Data line       |
-| GPIO22    | SCL     | I²C Clock line      |
-
----
-
-### 🔒 ESP32 ↔️ Relay Module
-| ESP32 Pin | Relay Pin | Description         |
-|-----------|-----------|---------------------|
-| 5V        | Vcc       | Power supply        |
-| GND       | GND       | Ground              |
-| GPIO5     | IN        | Control signal      |
-
-> ⚠️ **Note:** Ensure your components support 3.3V logic levels if needed. Use a logic level shifter if compatibility issues arise.
-
-
-
-
----
-
 ## 🚀 Getting Started
 
 1. **Clone the repo**  
    
-   git clone https://github.com/<your‑user>/esp32-water-flow-monitor.git
-   cd esp32-water-flow-monitor
+   ```git clone https://github.com/durdenz/WaterFlow-1-1```
+   ```cd FlowMeter```
 
 
 2. **Install libraries** in the Arduino IDE / PlatformIO

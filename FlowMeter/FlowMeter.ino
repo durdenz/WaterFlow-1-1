@@ -20,11 +20,11 @@
 // const char* ssid     = "CXNK94K6F";
 // const char* password = "PCx8120059";
 
-// const char* ssid     = "Epiphany";
-// const char* password = "Jeanneau452";
+const char* ssid     = "Epiphany";
+const char* password = "Jeanneau452";
 
-const char* ssid     = "Abyss";
-const char* password = "Tigress1";
+// const char* ssid     = "Abyss";
+// const char* password = "Tigress1";
 
 /************** Sensor **************/
 const int   SENSOR_PIN = 14;
