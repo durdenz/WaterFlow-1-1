@@ -1,4 +1,4 @@
-# 💧 ESP32 Water Flow Monitor
+# 💧 ESP32 Water Flow Monitor 
 
 A compact IoT solution that runs on an ESP32 and uses a YF‑S201 hall‑effect flow sensor to measure water flow and track useage.
 It provides a modern mobile‑friendly web interface, and stores cumulative usage to on‑chip NVS (Preferences).
